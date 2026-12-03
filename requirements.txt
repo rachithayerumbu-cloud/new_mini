@@ -1,0 +1,6 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+streamlit>=1.67.0
+paho-mqtt>=2.0.0

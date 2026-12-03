@@ -1,0 +1,16 @@
+Configuration,Round,Accuracy,DDoS_Recall,Malicious_Client,Poison_Rate,Malicious_Client_Selected,Defense_Decision
+Clean (defense enabled),1,0.9997923803591819,0.9995687331536388,3,0.0,True,Accepted
+Clean (defense enabled),2,0.9997923803591819,0.9995687331536388,3,0.0,True,Accepted
+Clean (defense enabled),3,0.9999480950897955,0.9998921832884097,3,0.0,True,Accepted
+Clean (defense enabled),4,0.999896190179591,0.9997843665768195,3,0.0,True,Flagged
+Clean (defense enabled),5,0.999896190179591,0.9997843665768195,3,0.0,True,Accepted
+Poisoned (defense off),1,0.9996885705387729,0.9993530997304583,3,1.0,True,Defense Off
+Poisoned (defense off),2,0.9980276134122288,0.9985983827493261,3,1.0,True,Defense Off
+Poisoned (defense off),3,0.9976123741305928,0.9991374663072776,3,1.0,True,Defense Off
+Poisoned (defense off),4,0.9969376102979342,0.9969811320754717,3,1.0,True,Defense Off
+Poisoned (defense off),5,0.9992733312571369,0.9991374663072776,3,1.0,True,Defense Off
+Poisoned (defense enabled),1,0.9996885705387729,0.9993530997304583,3,1.0,True,Accepted
+Poisoned (defense enabled),2,0.9984428526938648,0.999245283018868,3,1.0,True,Reduced
+Poisoned (defense enabled),3,0.9964185611958891,0.999245283018868,3,1.0,True,Reduced
+Poisoned (defense enabled),4,0.9996366656285685,0.999245283018868,3,1.0,True,Flagged
+Poisoned (defense enabled),5,0.9992733312571369,0.9990296495956873,3,1.0,True,Reduced

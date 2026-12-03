@@ -1,0 +1,18 @@
+flowchart LR
+    Data["CLIENT_DATA<br/>5 non-IID client datasets"] --> Trainer["Existing federated_learning.py<br/>local training"]
+    Config["energy_config.py<br/>budgets, estimated costs, reserve"] --> Selector["energy_aware_selection.py<br/>training, communication, and inference eligibility"]
+    Selector --> Trainer
+    Config --> Simulator["energy_simulator.py<br/>charge training, communication, and inference"]
+    Simulator --> Trainer
+    Trainer --> Updates["Selected local model updates"]
+    Updates --> Aggregation["FedAvg aggregation"]
+    Aggregation --> Global["Updated global model"]
+    Global --> Trainer
+    Trainer --> Test["data/independent_test.csv<br/>held-out evaluation split across selected clients"]
+    Selector --> Log["energy_federated_rounds.csv<br/>participation and simulated energy"]
+    Trainer --> LiveAPI["demo_api.py<br/>round-stage simulation state and controls"]
+    LiveAPI --> Frontend["ddos_live_demo/<br/>polling, controls, energy and model charts"]
+    Updates -. "security validation hook; teammate module remains separate" .-> Aggregation
+
+    Note["Inference cost uses actual processed rows and configured training cost.<br/>Energy remains illustrative simulated units, not hardware measurements."]
+    Trainer --- Note
